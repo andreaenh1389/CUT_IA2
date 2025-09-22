@@ -1,0 +1,277 @@
+<div class="position-relative mx-n4 mt-n4">
+  <div class="profile-wid-bg profile-setting-img">
+    <img src="assets/images/profile-bg.jpg" class="profile-wid-img" alt="Fondo de perfil">
+    <div class="overlay-content">
+      <div class="text-end p-3">
+        <div class="p-0 ms-auto rounded-circle profile-photo-edit">
+          <input id="profile-foreground-img-file-input" type="file" class="profile-foreground-img-file-input">
+          <label for="profile-foreground-img-file-input" class="profile-photo-edit btn btn-light">
+            <i class="ri-image-edit-line align-bottom me-1"></i> Cambiar portada
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <!-- Columna izquierda -->
+  <div class="col-xxl-3">
+    <div class="card mt-n5">
+      <div class="card-body p-4">
+        <div class="text-center">
+          <div class="profile-user position-relative d-inline-block mx-auto mb-4">
+            <img src="assets/images/users/avatar-1.jpg" class="rounded-circle avatar-xl img-thumbnail user-profile-image" alt="Foto de perfil">
+            <div class="avatar-xs p-0 rounded-circle profile-photo-edit">
+              <input id="profile-img-file-input" type="file" class="profile-img-file-input">
+              <label for="profile-img-file-input" class="profile-photo-edit avatar-xs">
+                <span class="avatar-title rounded-circle bg-light text-body">
+                  <i class="ri-camera-fill"></i>
+                </span>
+              </label>
+            </div>
+          </div>
+          <h5 class="fs-16 mb-1">{{userData.first_name}} {{userData.last_name}}</h5>
+          <p class="text-muted mb-0">{{userData.designation}}</p>
+        </div>
+      </div>
+    </div><!--end card-->
+
+    <!-- PORTAFOLIO -->
+    <div class="card">
+      <div class="card-body">
+        <div class="d-flex align-items-center mb-4">
+          <div class="flex-grow-1">
+            <h5 class="card-title mb-0">Portafolio</h5>
+          </div>
+          <div class="flex-shrink-0">
+            <a href="javascript:void(0);" class="badge bg-light text-primary fs-12">
+              <i class="ri-add-fill align-bottom me-1"></i> Agregar
+            </a>
+          </div>
+        </div>
+        @for (data of userData.portfolio; track $index) {
+          <div class="mb-3 d-flex">
+            <div class="avatar-xs d-block flex-shrink-0 me-3">
+              <span class="avatar-title rounded-circle fs-16 bg-{{data.bg_color}} text-light">
+                <i class="ri-{{data.logo}}-fill"></i>
+              </span>
+            </div>
+            <input type="text" class="form-control" id="gitUsername" placeholder="Usuario / enlace" value="{{data.link}}">
+          </div>
+        }
+      </div>
+    </div><!--end card-->
+  </div><!--end col izquierda-->
+
+  <!-- Columna derecha -->
+  <div class="col-xxl-9">
+    <div class="card mt-xxl-n5">
+      <div class="card-header">
+        <ul ngbNav #customNav="ngbNav" [activeId]="1" class="nav nav-tabs-custom rounded card-header-tabs border-bottom-0" role="tablist">
+          <!-- Detalles personales -->
+          <li [ngbNavItem]="1" class="nav-item">
+            <a ngbNavLink class="nav-link" data-bs-toggle="tab" role="tab">
+              <i class="fas fa-home"></i> Detalles personales
+            </a>
+            <ng-template ngbNavContent>
+              <form action="javascript:void(0);">
+                <div class="row">
+                  <div class="col-lg-6">
+                    <div class="mb-3">
+                      <label for="firstnameInput" class="form-label">Nombre(s)</label>
+                      <input type="text" class="form-control" id="firstnameInput" placeholder="Escribe tu nombre" value="{{userData.first_name}}">
+                    </div>
+                  </div>
+                  <div class="col-lg-6">
+                    <div class="mb-3">
+                      <label for="lastnameInput" class="form-label">Apellidos</label>
+                      <input type="text" class="form-control" id="lastnameInput" placeholder="Escribe tus apellidos" value="{{userData.last_name}}">
+                    </div>
+                  </div>
+
+                  <div class="col-lg-6">
+                    <div class="mb-3">
+                      <label for="phonenumberInput" class="form-label">Teléfono</label>
+                      <input type="text" class="form-control" id="phonenumberInput" placeholder="Ingresa tu número" value="{{userData.phone}}">
+                    </div>
+                  </div>
+                  <div class="col-lg-6">
+                    <div class="mb-3">
+                      <label for="emailInput" class="form-label">Correo electrónico</label>
+                      <input type="email" class="form-control" id="emailInput" placeholder="Ingresa tu correo" value="{{userData.email}}">
+                    </div>
+                  </div>
+
+
+                  <div class="col-lg-6">
+                    <div class="mb-3">
+                      <label for="designationInput" class="form-label">Puesto</label>
+                      <input type="text" class="form-control" id="designationInput" placeholder="Puesto o rol" value="{{userData.designation}}">
+                    </div>
+                  </div>
+                  <div class="col-lg-6">
+                    <div class="mb-3">
+                      <label for="websiteInput1" class="form-label">Sitio web</label>
+                      <input type="text" class="form-control" id="websiteInput1" placeholder="www.ejemplo.com" value="{{userData.website}}" />
+                    </div>
+                  </div>
+
+                  <div class="col-lg-4">
+                    <div class="mb-3">
+                      <label for="cityInput" class="form-label">Ciudad</label>
+                      <input type="text" class="form-control" id="cityInput" placeholder="Ciudad" value="{{userData.city}}" />
+                    </div>
+                  </div>
+                  <div class="col-lg-4">
+                    <div class="mb-3">
+                      <label for="countryInput" class="form-label">País</label>
+                      <input type="text" class="form-control" id="countryInput" placeholder="País" value="{{userData.country}}" />
+                    </div>
+                  </div>
+                  <div class="col-lg-4">
+                    <div class="mb-3">
+                      <label for="zipcodeInput" class="form-label">Código postal</label>
+                      <input type="text" class="form-control" minlength="5" maxlength="6" id="zipcodeInput" placeholder="Ingresa tu CP" value="{{userData.zipcode}}">
+                    </div>
+                  </div>
+
+                  <div class="col-lg-12">
+                    <div class="mb-3 pb-2">
+                      <label for="exampleFormControlTextarea" class="form-label">Descripción</label>
+                      <textarea class="form-control" id="exampleFormControlTextarea" placeholder="Cuéntanos sobre ti" rows="3">{{userData.description}}</textarea>
+                    </div>
+                  </div>
+
+                  <div class="col-lg-12">
+                    <div class="hstack gap-2 justify-content-end">
+                      <button type="submit" class="btn btn-primary">Actualizar</button>
+                      <button type="button" class="btn btn-soft-info">Cancelar</button>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </ng-template>
+          </li>
+
+          <!-- Cambiar contraseña -->
+          <li [ngbNavItem]="2" class="nav-item">
+            <a ngbNavLink class="nav-link" data-bs-toggle="tab" role="tab">
+              <i class="far fa-user"></i> Cambiar contraseña
+            </a>
+            <ng-template ngbNavContent>
+              <form action="javascript:void(0);">
+                <div class="row g-2">
+                  <div class="col-lg-4">
+                    <div>
+                      <label for="oldpasswordInput" class="form-label">Contraseña actual*</label>
+                      <input type="password" class="form-control" id="oldpasswordInput" placeholder="Ingresa tu contraseña actual">
+                    </div>
+                  </div>
+                  <div class="col-lg-4">
+                    <div>
+                      <label for="newpasswordInput" class="form-label">Nueva contraseña*</label>
+                      <input type="password" class="form-control" id="newpasswordInput" placeholder="Ingresa tu nueva contraseña">
+                    </div>
+                  </div>
+                  <div class="col-lg-4">
+                    <div>
+                      <label for="confirmpasswordInput" class="form-label">Confirmar contraseña*</label>
+                      <input type="password" class="form-control" id="confirmpasswordInput" placeholder="Confirma tu contraseña">
+                    </div>
+                  </div>
+
+                  <div class="col-lg-12">
+                    <div class="mb-3">
+                      <a href="javascript:void(0);" class="link-primary text-decoration-underline">¿Olvidaste tu contraseña?</a>
+                    </div>
+                  </div>
+
+                  <div class="col-lg-12">
+                    <div class="text-end">
+                      <button type="submit" class="btn btn-info">Cambiar contraseña</button>
+                    </div>
+                  </div>
+                </div>
+              </form>
+
+              <!-- Historial de inicio de sesión -->
+              <div class="mt-4 mb-3 border-bottom pb-2">
+                <div class="float-end">
+                  <a href="javascript:void(0);" class="link-primary">Cerrar sesión en todos</a>
+                </div>
+                <h5 class="card-title">Historial de inicio de sesión</h5>
+              </div>
+
+              <div class="d-flex align-items-center mb-3">
+                <div class="flex-shrink-0 avatar-sm">
+                  <div class="avatar-title bg-light text-primary rounded-3 fs-18">
+                    <i class="ri-smartphone-line"></i>
+                  </div>
+                </div>
+                <div class="flex-grow-1 ms-3">
+                  <h6>iPhone 12 Pro</h6>
+                  <p class="text-muted mb-0">Los Angeles, United States - March 16 at 2:47PM</p>
+                </div>
+                <div>
+                  <a href="javascript:void(0);">Cerrar sesión</a>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-center mb-3">
+                <div class="flex-shrink-0 avatar-sm">
+                  <div class="avatar-title bg-light text-primary rounded-3 fs-18">
+                    <i class="ri-tablet-line"></i>
+                  </div>
+                </div>
+                <div class="flex-grow-1 ms-3">
+                  <h6>Apple iPad Pro</h6>
+                  <p class="text-muted mb-0">Washington, United States - November 06 at 10:43AM</p>
+                </div>
+                <div>
+                  <a href="javascript:void(0);">Cerrar sesión</a>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-center mb-3">
+                <div class="flex-shrink-0 avatar-sm">
+                  <div class="avatar-title bg-light text-primary rounded-3 fs-18">
+                    <i class="ri-smartphone-line"></i>
+                  </div>
+                </div>
+                <div class="flex-grow-1 ms-3">
+                  <h6>Galaxy S21 Ultra 5G</h6>
+                  <p class="text-muted mb-0">Conneticut, United States - June 12 at 3:24PM</p>
+                </div>
+                <div>
+                  <a href="javascript:void(0);">Cerrar sesión</a>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-center">
+                <div class="flex-shrink-0 avatar-sm">
+                  <div class="avatar-title bg-light text-primary rounded-3 fs-18">
+                    <i class="ri-macbook-line"></i>
+                  </div>
+                </div>
+                <div class="flex-grow-1 ms-3">
+                  <h6>Dell Inspiron 14</h6>
+                  <p class="text-muted mb-0">Phoenix, United States - July 26 at 8:10AM</p>
+                </div>
+                <div>
+                  <a href="javascript:void(0);">Cerrar sesión</a>
+                </div>
+              </div>
+            </ng-template>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card-body p-4">
+        <div class="tab-content">
+          <div [ngbNavOutlet]="customNav"></div>
+        </div>
+      </div>
+    </div>
+  </div><!--end col derecha-->
+</div><!--end row-->

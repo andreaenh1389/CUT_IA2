@@ -1,0 +1,286 @@
+<!-- Encabezado / portada -->
+<div class="profile-foreground position-relative mx-n4 mt-n4">
+  <div class="profile-wid-bg">
+    <!-- usa una imagen neutra o del campus -->
+    <img src="assets/images/profile/bg-monitoring.jpg" alt="" class="profile-wid-img"/>
+  </div>
+</div>
+
+<!-- Header de usuario -->
+<div class="pt-4 mb-4 pb-lg-4 profile-wrapper">
+  <div class="row g-4 align-items-center">
+    <div class="col-auto">
+      <div class="avatar-lg">
+        <img [src]="userData.avatar" alt="user" class="img-thumbnail rounded-circle"/>
+      </div>
+    </div>
+    <div class="col">
+      <div class="p-2">
+        <h3 class="text-white mb-1">{{ userData.nombre }}</h3>
+        <p class="text-white text-opacity-75 mb-2">{{ userData.rol }} — {{ userData.area }}</p>
+        <div class="hstack text-white-50 gap-3 flex-wrap">
+          <span><i class="ri-building-4-line me-1 text-white text-opacity-75"></i>{{ userData.organizacion }}</span>
+          <span><i class="ri-map-pin-line me-1 text-white text-opacity-75"></i>{{ userData.sede }}</span>
+          <span><i class="ri-mail-line me-1 text-white text-opacity-75"></i>{{ userData.email }}</span>
+          <span><i class="ri-time-line me-1 text-white text-opacity-75"></i>Último acceso: {{ userData.ultimoAcceso | date:'short' }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-lg-auto">
+      <div class="d-flex gap-2">
+        <a routerLink="/pages/profile-setting" class="btn btn-success">
+          <i class="ri-edit-box-line align-bottom me-1"></i> Editar perfil
+        </a>
+        <button type="button" class="btn btn-outline-light" (click)="cerrarSesion()">
+          <i class="ri-logout-box-r-line align-bottom me-1"></i> Cerrar sesión
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- KPIs operativos -->
+<div class="row g-3 mb-3" *ngIf="mostrarResumen">
+  <div class="col-sm-6 col-lg-3">
+    <div class="card h-100">
+      <div class="card-body">
+        <p class="text-muted mb-1">Estado</p>
+        <h4 class="mb-0">
+          <span class="badge" [ngClass]="userData.activo ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger'">
+            {{ userData.activo ? 'Activo' : 'Inactivo' }}
+          </span>
+        </h4>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="card h-100">
+      <div class="card-body">
+        <p class="text-muted mb-1">Entradas asignadas</p>
+        <h4 class="mb-0">{{ userData.entradasAsignadas?.length || 0 }}</h4>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="card h-100">
+      <div class="card-body">
+        <p class="text-muted mb-1">Cámaras visibles</p>
+        <h4 class="mb-0">{{ camarasAsignadas.length }}</h4>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="card h-100">
+      <div class="card-body">
+        <p class="text-muted mb-1">Alertas hoy</p>
+        <h4 class="mb-0">{{ kpis.alertasHoy }}</h4>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Tabs en español -->
+<div class="row">
+  <div class="col-lg-12">
+    <div class="d-flex profile-wrapper">
+      <ul ngbNav #nav="ngbNav" [activeId]="1"
+          class="nav nav-pills animation-nav profile-nav gap-2 gap-lg-3 flex-grow-1" role="tablist">
+
+        <!-- Resumen -->
+        <li [ngbNavItem]="1" class="nav-item">
+          <a ngbNavLink class="nav-link"><span>Resumen</span></a>
+          <ng-template ngbNavContent>
+            <div class="row">
+              <div class="col-xxl-3">
+                <!-- Información de cuenta -->
+                <div class="card">
+                  <div class="card-body">
+                    <h5 class="card-title mb-3">Información de la cuenta</h5>
+                    <div class="table-responsive">
+                      <table class="table table-borderless mb-0">
+                        <tbody>
+                          <tr><th class="ps-0" scope="row">Nombre</th><td class="text-muted">{{ userData.nombre }}</td></tr>
+                          <tr><th class="ps-0" scope="row">Correo</th><td class="text-muted">{{ userData.email }}</td></tr>
+                          <tr><th class="ps-0" scope="row">Rol</th><td class="text-muted">{{ userData.rol }}</td></tr>
+                          <tr><th class="ps-0" scope="row">Área</th><td class="text-muted">{{ userData.area }}</td></tr>
+                          <tr><th class="ps-0" scope="row">Sede</th><td class="text-muted">{{ userData.sede }}</td></tr>
+                          <tr><th class="ps-0" scope="row">Ingreso</th><td class="text-muted">{{ userData.fechaAlta | date:'longDate' }}</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Preferencias de alerta -->
+                <div class="card">
+                  <div class="card-body">
+                    <h5 class="card-title mb-3">Preferencias de alerta</h5>
+                    <ul class="list-unstyled mb-0">
+                      <li class="mb-2"><i class="ri-notification-3-line text-primary me-2"></i> Notificaciones: <b>{{ preferencias.notificaciones ? 'Activadas' : 'Desactivadas' }}</b></li>
+                      <li class="mb-2"><i class="ri-mail-send-line text-primary me-2"></i> Correo: <b>{{ preferencias.email ? 'Sí' : 'No' }}</b></li>
+                      <li class="mb-2"><i class="ri-smartphone-line text-primary me-2"></i> Push móvil: <b>{{ preferencias.push ? 'Sí' : 'No' }}</b></li>
+                      <li><i class="ri-alert-line text-primary me-2"></i> Severidad mínima: <b>{{ preferencias.severidadMin }}</b></li>
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- Accesos -->
+                <div class="card">
+                  <div class="card-body">
+                    <h5 class="card-title mb-3">Accesos</h5>
+                    <div class="d-flex flex-wrap gap-2">
+                      <span class="badge bg-primary-subtle text-primary" *ngFor="let a of userData.accesos">{{ a }}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-xxl-9">
+                <!-- Cámaras asignadas -->
+                <div class="card">
+                  <div class="card-header d-flex align-items-center">
+                    <h5 class="card-title mb-0 flex-grow-1">Cámaras asignadas</h5>
+                    <button class="btn btn-soft-primary btn-sm" (click)="refrescarAsignaciones()">
+                      <i class="ri-refresh-line me-1"></i> Actualizar
+                    </button>
+                  </div>
+                  <div class="card-body">
+                    <div class="table-responsive">
+                      <table class="table table-sm table-hover align-middle">
+                        <thead class="table-light">
+                          <tr>
+                            <th>Nombre</th>
+                            <th>Entrada</th>
+                            <th>Tipo</th>
+                            <th>Estado</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let c of camarasAsignadas">
+                            <td>{{ c.nombre }}</td>
+                            <td>{{ c.entrada }}</td>
+                            <td>{{ c.tipo }}</td>
+                            <td>
+                              <span class="badge" [ngClass]="c.online ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger'">
+                                {{ c.online ? 'En línea' : 'Fuera de línea' }}
+                              </span>
+                            </td>
+                          </tr>
+                          <tr *ngIf="!camarasAsignadas.length">
+                            <td colspan="4" class="text-muted">Sin cámaras asignadas.</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Actividad reciente -->
+                <div class="card">
+                  <div class="card-header">
+                    <h5 class="card-title mb-0">Actividad reciente</h5>
+                  </div>
+                  <div class="card-body">
+                    <ul class="list-unstyled mb-0">
+                      <li class="py-2 d-flex align-items-center" *ngFor="let a of actividad">
+                        <i class="ri-time-line me-2 text-muted"></i>
+                        <div>
+                          <div class="fw-medium">{{ a.titulo }}</div>
+                          <div class="text-muted small">{{ a.fecha | date:'short' }} — {{ a.detalle }}</div>
+                        </div>
+                      </li>
+                      <li *ngIf="!actividad.length" class="text-muted">Sin actividad registrada.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ng-template>
+        </li>
+
+        <!-- Documentos -->
+        <li [ngbNavItem]="2" class="nav-item">
+          <a ngbNavLink class="nav-link"><span>Documentos</span></a>
+          <ng-template ngbNavContent>
+            <div class="card">
+              <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                  <h5 class="card-title flex-grow-1 mb-0">Documentos</h5>
+                  <div class="flex-shrink-0">
+                    <input class="form-control d-none" type="file" id="formFile">
+                    <label for="formFile" class="btn btn-primary btn-sm"><i class="ri-upload-2-fill me-1"></i> Subir archivo</label>
+                  </div>
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-borderless align-middle mb-0">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Archivo</th><th>Tipo</th><th>Tamaño</th><th>Fecha</th><th>Acción</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let d of documentos">
+                        <td class="fw-medium">{{ d.nombre }}</td>
+                        <td>{{ d.tipo }}</td>
+                        <td>{{ d.tamano }}</td>
+                        <td>{{ d.fecha | date:'shortDate' }}</td>
+                        <td><button class="btn btn-light btn-sm"><i class="ri-download-2-line"></i></button></td>
+                      </tr>
+                      <tr *ngIf="!documentos.length">
+                        <td colspan="5" class="text-muted">No hay documentos.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </ng-template>
+        </li>
+
+        <!-- Ajustes (opcionales del usuario) -->
+        <li [ngbNavItem]="3" class="nav-item">
+          <a ngbNavLink class="nav-link"><span>Ajustes</span></a>
+          <ng-template ngbNavContent>
+            <div class="card">
+              <div class="card-body">
+                <h5 class="card-title mb-3">Preferencias</h5>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label">Idioma</label>
+                    <select class="form-select" [(ngModel)]="preferencias.idioma">
+                      <option value="es">Español</option>
+                      <option value="en">Inglés</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Zona horaria</label>
+                    <input type="text" class="form-control" [(ngModel)]="preferencias.tz">
+                  </div>
+                  <div class="col-12">
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" [(ngModel)]="preferencias.notificaciones" id="notifSwitch">
+                      <label class="form-check-label" for="notifSwitch">Recibir notificaciones</label>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <button class="btn btn-success" (click)="guardarPreferencias()">
+                      <i class="ri-save-3-line me-1"></i> Guardar cambios
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ng-template>
+        </li>
+      </ul>
+      <div class="flex-shrink-0">
+        <!-- acción lateral opcional -->
+      </div>
+    </div>
+
+    <!-- Contenido de tabs -->
+    <div class="tab-content pt-4 text-muted">
+      <div [ngbNavOutlet]="nav"></div>
+    </div>
+  </div>
+</div>
